@@ -2,7 +2,7 @@
 
 ## Introduction
 
-A UK-based web marketplace that connects A-Level and University students who wish to offer tutoring services with school students (Year 7 to GCSE and A-Level) and their parents who are looking to hire affordable tutors. The platform operates similarly to firsttutors.com/uk but is exclusively for A-Level and University students as tutors, who typically charge lower fees than qualified teachers. Tutors register and list their subjects and availability; customers discover tutors and connect with them via a LinkedIn-style connection request flow. All communication happens in-app — tutor contact details are never shared. Once connected, tutors can send payment requests via the app, and sessions are coordinated through in-app chat.
+A UK-based web marketplace that connects A-Level and University students who wish to offer tutoring services with school students (Year 7 to GCSE and A-Level) and their parents who are looking to hire affordable tutors. The purpose of the platform is similar to firsttutors.com/uk.  However, in terms of how connections are built and communication happens, the platform works like LinkedIn: tutors and students/parents connect through a connection request flow, and once connected, all communication takes place via in-app messaging and chat. Tutor contact details are never shared outside the platform. Once connected, tutors can send payment requests via the app, and sessions are coordinated through in-app chat.
 
 ## Glossary
 
