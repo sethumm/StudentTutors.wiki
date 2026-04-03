@@ -1,10 +1,10 @@
-EC2 Deployment Guide
-Architecture
-EC2 instance (Ubuntu 22.04) running Node.js backend + Nginx
-PostgreSQL on the same EC2 instance (or RDS for production)
-Frontend built as static files served by Nginx
-Nginx as reverse proxy for the backend API and WebSocket
-Step 1: Launch an EC2 Instance
+# EC2 Deployment Guide
+## Architecture
+* EC2 instance (Ubuntu 22.04) running Node.js backend + Nginx
+* PostgreSQL on the same EC2 instance (or RDS for production)
+* Frontend built as static files served by Nginx
+* Nginx as reverse proxy for the backend API and WebSocket
+## Step 1: Launch an EC2 Instance
 Go to AWS Console → EC2 → Launch Instance
 Choose Ubuntu Server 22.04 LTS
 Instance type: t3.small minimum (t3.medium recommended)
@@ -17,10 +17,12 @@ HTTPS	443	0.0.0.0/0
 Custom TCP	3000	0.0.0.0/0 (temporary, remove later)
 Storage: 20GB minimum
 Launch the instance
-Step 2: Connect to Your Instance
+
+## Step 2: Connect to Your Instance
 chmod 400 your-key.pem
 ssh -i your-key.pem ubuntu@YOUR_EC2_PUBLIC_IP
-Step 3: Install Dependencies on EC2
+
+## Step 3: Install Dependencies on EC2
 # Update system
 sudo apt update && sudo apt upgrade -y
 
@@ -39,7 +41,9 @@ sudo npm install -g pm2
 
 # Install Git
 sudo apt install -y git
-Step 4: Set Up PostgreSQL
+
+## Step 4: Set Up PostgreSQL
+
 # Start PostgreSQL
 sudo systemctl start postgresql
 sudo systemctl enable postgresql
@@ -52,7 +56,8 @@ CREATE DATABASE uk_tutor_marketplace;
 CREATE USER tutorapp WITH ENCRYPTED PASSWORD 'choose_a_strong_password';
 GRANT ALL PRIVILEGES ON DATABASE uk_tutor_marketplace TO tutorapp;
 \q
-Step 5: Upload Your Code
+
+## Step 5: Upload Your Code
 On your local machine, push your code to GitHub first (or use scp):
 
 # Option A: via Git (recommended)
@@ -61,7 +66,8 @@ git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git /home/ubuntu/app
 
 # Option B: via scp (copy directly)
 scp -i your-key.pem -r /path/to/StudentTutors ubuntu@YOUR_EC2_PUBLIC_IP:/home/ubuntu/app
-Step 6: Configure Environment Variables
+
+## Step 6: Configure Environment Variables
 cd /home/ubuntu/app/backend
 nano .env
 Paste and fill in:
@@ -81,7 +87,8 @@ Generate JWT secrets on EC2:
 node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 Run twice — use the two outputs for JWT_SECRET and JWT_REFRESH_SECRET.
 
-Step 7: Install Dependencies and Build
+## Step 7: Install Dependencies and Build
+
 # Install all dependencies
 cd /home/ubuntu/app
 npm install
@@ -98,7 +105,8 @@ npm run build
 # Build the frontend
 cd /home/ubuntu/app/frontend
 VITE_API_URL=http://YOUR_EC2_PUBLIC_IP npm run build
-Step 8: Start the Backend with PM2
+
+## Step 8: Start the Backend with PM2
 cd /home/ubuntu/app/backend
 
 # Start the app
@@ -112,7 +120,8 @@ Check it's running:
 
 pm2 status
 pm2 logs tutor-backend
-Step 9: Configure Nginx
+
+## Step 9: Configure Nginx
 sudo nano /etc/nginx/sites-available/tutor-marketplace
 Paste this config (replace YOUR_EC2_PUBLIC_IP with your actual IP or domain):
 
@@ -154,10 +163,11 @@ sudo ln -s /etc/nginx/sites-available/tutor-marketplace /etc/nginx/sites-enabled
 sudo rm /etc/nginx/sites-enabled/default
 sudo nginx -t
 sudo systemctl restart nginx
-Step 10: Test It
+
+## Step 10: Test It
 Open http://YOUR_EC2_PUBLIC_IP in your browser. You should see the UK Tutor Marketplace homepage.
 
-Step 11: Add HTTPS (Optional but Recommended)
+## Step 11: Add HTTPS (Optional but Recommended)
 If you have a domain name pointed to your EC2 IP:
 
 sudo apt install -y certbot python3-certbot-nginx
