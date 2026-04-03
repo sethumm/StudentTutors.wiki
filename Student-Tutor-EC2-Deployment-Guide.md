@@ -5,18 +5,25 @@
 * Frontend built as static files served by Nginx
 * Nginx as reverse proxy for the backend API and WebSocket
 ## Step 1: Launch an EC2 Instance
-Go to AWS Console → EC2 → Launch Instance
-Choose Ubuntu Server 22.04 LTS
-Instance type: t3.small minimum (t3.medium recommended)
-Create or select a key pair — download the .pem file
-Security Group — add these inbound rules:
+1. Go to AWS Console → EC2 → Launch Instance
+2. Choose Ubuntu Server 22.04 LTS
+3. Instance type: t3.small minimum (t3.medium recommended)
+4. Create or select a key pair — download the .pem file
+5. Security Group — add these inbound rules:
+
 Type	Port	Source
+
 SSH	22	Your IP
+
 HTTP	80	0.0.0.0/0
+
 HTTPS	443	0.0.0.0/0
+
 Custom TCP	3000	0.0.0.0/0 (temporary, remove later)
-Storage: 20GB minimum
-Launch the instance
+
+6. Storage: 20GB minimum
+
+7. Launch the instance
 
 ## Step 2: Connect to Your Instance
 chmod 400 your-key.pem
